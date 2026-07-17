@@ -1,6 +1,6 @@
 /*01.	Develop a class named Person and another class Address with appropriate data members for first name, last name, age , street, city, pin code. Create necessary accessors and mutators. Arrange to display the values on the console. */
-public class Address{
-    String street,city,pinCode;
+ class Address{
+    private String street,city,pinCode;
     //Setter Function
     public void setStreet(String street){
         this.street=street;
@@ -10,7 +10,7 @@ public class Address{
         this.city=city;
     }
 
-    public void getPinCode(String pinCode){
+    public void setPinCode(String pinCode){
         this.pinCode=pinCode;
     }
 
@@ -26,12 +26,17 @@ public class Address{
     public String getPinCode(){
         return pinCode;
     }
+
+    public void displayAddressDetails(){
+        System.out.println("Street: " + street);
+        System.out.println("City: " + city);
+        System.out.println("Pin Code: " + pinCode);
+    }
 }
 
-public class Person{
-    String firstName,lastName;
-    int age;
-    Address address;
+ class Person{
+    private String firstName,lastName;
+    private int age;
     //Setter Function
     public void setFirstName(String firstName){
         this.firstName=firstName;
@@ -57,10 +62,38 @@ public class Person{
     public int getAge(){
         return age;
     }
+
+    public void displayPersonDetails(){
+        System.out.println("First Name: " + firstName);
+        System.out.println("Last Name: " + lastName);
+        System.out.println("Age: " + age);
+    }
 }
 
 class AssignmentQ1{
     public static void main(String args[]){
+        Person person1=new Person();
+        Address address1=new Address();
 
+        person1.setFirstName("John");
+        person1.setLastName("Doe");
+        person1.setAge(30);
+
+        address1.setStreet("123 Main St");
+        address1.setCity("New York");
+        address1.setPinCode("10001");
+
+        System.out.println("Person Details:");
+        System.out.println("First Name: " + person1.getFirstName());
+        System.out.println("Last Name: " + person1.getLastName());
+        System.out.println("Age: " + person1.getAge());
+
+        System.out.println("\nAddress Details:");
+        System.out.println("Street: " + address1.getStreet());
+        System.out.println("City: " + address1.getCity());
+        System.out.println("Pin Code: " + address1.getPinCode());
+
+        person1.displayPersonDetails();
+        address1.displayAddressDetails();
     }
 }
